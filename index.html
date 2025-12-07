@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML <a> Tag Attribute Examples</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --heading-color: #1e293b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5em;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: none;
+        }
+
+        h2 {
+            color: var(--heading-color);
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .example-box {
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .example-box:hover {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .example-box h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-family: monospace;
+        }
+
+        code {
+            background-color: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        /* Pretty Links */
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--primary-color);
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+            border-bottom-style: solid;
+        }
+
+        /* Button Link Styling */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white !important;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            border: none;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+            transform: translateY(0);
+        }
+
+        .btn-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px -1px rgba(99, 102, 241, 0.4);
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mahi-Ve</h1>
+    <hr>
+    <h1>HTML &lt;a&gt; Tag Attributes Examples</h1>
+    <p style="text-align:center; color: #64748b; margin-bottom: 40px;">This file demonstrates various attributes of the
+        anchor tag.</p> <!-- This file demonstrates various attributes of the anchor tag -->
+
+    <!-- 1. Most Common Attributes -->
+    <section>
+        <h2>1. Most Common Attributes</h2>
+        <div class="example-grid">
+            <div class="example-box">
+                <h3>href</h3>
+                <p>Specifies the destination URL.</p> <!-- href is used to link to a website -->
+                <a href="https://github.com/aimahive7">Go to GitHub Profile</a>
+                <!-- href is used to link to a website   -->
+            </div>
+
+            <div class="example-box">
+                <h3>target</h3>
+                <p>Controls where the link opens.</p>
+                <ul>
+                    <li><code>_blank</code> (New Tab): <a href="https://github.com/aimahive7" target="_blank">Open
+                            <!-- target is used to open the link in a new tab -->
+                            GitHub in new
+                            tab</a></li>
+                    <li><code>_self</code> (Current Tab - Default): <a href="#" target="_self">stay here</a></li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h3>title</h3>
+                <p>Shows a tooltip when hovering.</p>
+                <a href="#" title="This is a tooltip!">Hover over me</a>
+                <!-- title is used to show a tooltip when hovering over the link -->
+            </div>
+
+            <div class="example-box">
+                <h3>id</h3>
+                <p>Unique identifier (useful for internal page jumps).</p>
+                <a href="#footer-section">Jump to Footer</a>
+                <!-- id is used to link to a specific section of the page -->
+            </div>
+
+            <div class="example-box">
+                <h3>class</h3>
+                <p>Used for styling (CSS).</p>
+                <a href="#" class="btn-link">Styled Button Link</a>
+                <!-- class is used to apply CSS styles to the link -->
+            </div>
+
+            <div class="example-box">
+                <h3>style</h3>
+                <p>Inline CSS styling.</p>
+                <a href="#" style="color: #ef4444; font-weight: bold; text-decoration: none;">I am a red bold link</a>
+                <!-- style is used to apply inline CSS styles to the link -->
+            </div>
+
+            <div class="example-box">
+                <h3>download</h3>
+                <p>Prompts download instead of navigation.</p>
+                <!-- Note: This works best with actual files. Here we simulate it. -->
+                <a href="data:text/plain;charset=utf-8,Hello%20Mahi%20Ve!" download="hello.txt">Download Text File</a>
+                <!-- download is used to prompt the user to download the file instead of navigating to it -->
+            </div>
+
+            <div class="example-box">
+                <h3>rel</h3>
+                <p>Defines relationship to linked document.</p>
+                <a href="https://github.com/aimahive7" rel="nofollow">Link with rel="nofollow"</a>
+                <!-- rel is used to define the relationship between the current document and the linked document -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Security + Modern Attributes -->
+    <section>
+        <h2>2. Security & Modern Attributes</h2>
+        <div class="example-grid">
+            <div class="example-box">
+                <h3>rel="noopener noreferrer"</h3>
+                <p>Crucial for security when using <code>target="_blank"</code>.</p>
+                <a href="https://github.com/aimahive7" target="_blank" rel="noopener noreferrer">Secure External
+                    <!-- rel="noopener noreferrer" is used to secure external links -->
+                    Link</a>
+            </div>
+
+            <div class="example-box">
+                <h3>referrerpolicy</h3>
+                <p>Controls referrer information sent to target.</p>
+                <a href="https://www.whatismyreferer.com/" referrerpolicy="no-referrer">Link with no-referrer</a>
+                <!-- referrerpolicy is used to control the referrer information sent to the target -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Linking Behavior / Navigation -->
+    <section>
+        <h2>3. Linking Behavior / Navigation</h2>
+        <div class="example-grid">
+            <div class="example-box">
+                <h3>type</h3>
+                <p>Hints at the linked resource's MIME type.</p>
+                <a href="files/document.pdf" type="application/pdf">Open PDF (Hint)</a>
+                <!-- type is used to hint at the linked resource's MIME type -->
+            </div>
+
+            <div class="example-box">
+                <h3>hreflang</h3>
+                <p>Specifies the language of the linked document.</p>
+                <a href="https://mr.wikipedia.org/wiki/HTML" hreflang="mr-IN">HTML (Marathi Version)</a>
+                <!-- hreflang is used to specify the language of the linked document -->
+            </div>
+
+            <div class="example-box">
+                <h3>ping</h3>
+                <p>Used for tracking. Sends POST request on click.</p>
+                <a href="#" ping="https://example.com/track_click">Ping Example (Check Network Tab)</a>
+                <!-- ping is used to send a ping to the specified URL when the link is clicked -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Advanced / Rarely Used / Deprecated -->
+    <section>
+        <h2>4. Advanced / Rarely Used</h2>
+        <div class="example-grid">
+            <div class="example-box">
+                <h3>coords & shape</h3>
+                <p>Used with <code>&lt;map&gt;</code> for image maps.</p>
+                <!-- coords and shape are used to define the coordinates and shape of the image map -->
+
+                <img src="https://placehold.co/300x150/e2e8f0/64748b?text=Image+Map" alt="Workplace" usemap="#workmap"
+                    style="border-radius: 8px; width: 100%">
+
+                <map name="workmap">
+                    <area shape="rect" coords="0,0,150,150" alt="Left Side" href="#left" title="Left Side">
+                    <area shape="circle" coords="225,75,40" alt="Right Side" href="#right" title="Right Side Circle">
+                </map>
+                <p><small style="display:block; margin-top:5px">Click left or right side of image.</small></p>
+                <!-- coords and shape are used to define the coordinates and shape of the image map -->
+            </div>
+
+            <div class="example-box">
+                <h3>name (Deprecated)</h3>
+                <p>Old way to create bookmark anchor. Use <code>id</code> instead.</p>
+                <!-- name is used to create a bookmark anchor -->
+                <a name="old-anchor">Old Anchor Point</a> <!-- name is used to create a bookmark anchor -->
+            </div>
+
+            <div class="example-box">
+                <h3>charset (Deprecated)</h3>
+                <p>Obsolete in HTML5.</p>
+                <!-- charset is used to specify the character encoding of the linked document -->
+                <a href="#" charset="UTF-8">Link with charset</a>
+                <!-- charset is used to specify the character encoding of the linked document -->
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer-section">
+        <p>End of Examples. <a href="#">Back to Top</a></p>
+        <!-- id is used to link to a specific section of the page -->
+    </footer>
+
+</body>
+
+</html>
